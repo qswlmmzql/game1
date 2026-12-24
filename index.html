@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#071014">
+  <meta name="description" content="大分武斗会：十关BOSS挑战射击游戏。每关先清小怪，再连破擂主的三到五个形态。">
+  <title>大分武斗会 · 十关BOSS挑战</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='11' fill='%230a171b'/%3E%3Ccircle cx='32' cy='32' r='25' fill='%23e0432e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23f3e7cd' font-family='sans-serif' font-weight='900'%3E武%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="menu">
+  <div id="app">
+    <canvas id="game" aria-label="大分武斗会游戏画面"></canvas>
+
+    <div id="fx-hurt" aria-hidden="true"></div>
+    <div id="fx-danger" aria-hidden="true"></div>
+    <div id="fx-grain" aria-hidden="true"></div>
+
+    <!-- ================= HUD ================= -->
+    <div id="hud" class="hidden" aria-live="off">
+      <header class="hud-top">
+        <section class="vital paper-chip" aria-label="挑战者状态">
+          <div class="vital-head">
+            <span class="vital-title">体力</span>
+            <span class="vital-num"><b id="hp-num">100</b><i>/100</i></span>
+          </div>
+          <div class="meter hp-meter"><i id="hp-fill"></i></div>
+          <div class="vital-dash">
+            <span class="dash-label">闪避</span>
+            <div class="meter dash-meter"><i id="dash-fill"></i></div>
+            <span id="dash-state" class="dash-state ready">就绪</span>
+          </div>
+          <div id="ammo-row" class="vital-ammo">
+            <span class="ammo-label">弹药</span>
+            <div class="meter ammo-meter"><i id="ammo-fill"></i></div>
+            <span class="ammo-count"><b id="ammo-num">16</b><i>/<span id="ammo-max">16</span></i></span>
+            <span id="ammo-state" class="ammo-state">就绪</span>
+          </div>
+          <div id="rapid-badge" class="rapid-badge hidden"><i></i>辣椒加速 <b id="rapid-time">7.0</b>s</div>
+        </section>
+
+        <section class="boss-hud" id="boss-hud" aria-label="关卡进度">
+          <div id="mob-objective" class="objective mob-objective">
+            <div class="mob-head">
+              <span class="objective-seal">清</span>
+              <b>清场中</b>
+              <em id="mob-count">0 / 6</em>
+              <span class="mob-tip">清完小怪，擂主登场</span>
+            </div>
+            <div class="mob-meter">
+              <i id="mob-fill"></i>
+              <div class="boss-meter-glint"></div>
+            </div>
+          </div>
+
+          <div id="boss-objective" class="objective boss-objective hidden">
+            <div class="boss-head">
+              <div class="boss-name">
+                <span class="boss-seal">擂</span>
+                <b id="boss-name">鸽子</b>
+                <em id="boss-state">形态 1</em>
+              </div>
+              <div class="boss-pips" id="boss-pips"></div>
+              <span class="boss-phase">形态 <b id="boss-form-num">1</b>/<span id="boss-form-total">3</span></span>
+            </div>
+            <div class="boss-meter">
+              <i id="boss-fill"></i>
+              <div class="boss-meter-glint"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="run-hud" aria-label="本关数据">
+          <div class="run-stat">
+            <span id="hud-level-label">第 1/10 关</span>
+            <b id="time-num">00:00</b>
+          </div>
+          <div class="run-stat">
+            <span>得分</span>
+            <b id="score-num">0</b>
+          </div>
+          <div class="hud-buttons">
+            <button id="btn-sound-hud" class="js-sound icon-btn dark" type="button" aria-label="关闭声音" title="声音 (M)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4Z" fill="currentColor"/><path class="snd-wave" d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="snd-slash" d="M15 9l6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <button id="btn-pause" class="icon-btn dark" type="button" aria-label="暂停游戏" title="暂停 (P)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>
+            </button>
+          </div>
+        </section>
+      </header>
+
+      <div id="callout" class="callout" aria-live="polite">
+        <span id="callout-kicker">第 1 关</span>
+        <strong id="callout-title">擂主登场</strong>
+        <span id="callout-sub">先清小怪</span>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <div id="boss-arrow" class="boss-arrow hidden" aria-hidden="true">
+        <div class="arrow-disc">
+          <svg viewBox="0 0 24 24"><path d="M12 2.8 4.8 15.2h4.7V21h5v-5.8h4.7L12 2.8Z" fill="currentColor"/></svg>
+        </div>
+        <b id="boss-arrow-label">擂主 40m</b>
+      </div>
+
+      <div class="hud-hint" id="hud-hint">
+        <span class="hint-desktop"><kbd>WASD</kbd> 移动 <i>·</i> <kbd>鼠标</kbd> 瞄准 <i>·</i> <kbd>左键</kbd> 射击 <i>·</i> <kbd>R</kbd> 换弹 <i>·</i> <kbd>SHIFT</kbd> 闪避</span>
+        <span class="hint-touch">左摇杆移动 <i>·</i> 右摇杆瞄准并开火 <i>·</i> 打空自动换弹</span>
+      </div>
+
+      <div id="touch-controls" aria-hidden="true">
+        <div class="touch-stick" id="stick-move">
+          <div class="stick-base"><div class="stick-knob"></div></div>
+          <span>移动</span>
+        </div>
+        <button class="touch-dash" id="touch-dash" type="button" tabindex="-1">
+          <span>闪</span>
+          <i id="touch-dash-fill"></i>
+        </button>
+        <div class="touch-stick" id="stick-aim">
+          <div class="stick-base"><div class="stick-knob"></div></div>
+          <span>瞄准 · 开火</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MENU ================= -->
+    <section id="menu-screen" class="screen menu-screen" aria-labelledby="game-title">
+      <div class="menu-wrap">
+        <article class="poster">
+          <span class="tape tape-a" aria-hidden="true"></span>
+          <span class="tape tape-b" aria-hidden="true"></span>
+          <header class="poster-top">
+            <span class="poster-tag">大分武斗会 · 挑战书</span>
+            <span class="poster-no">十关 · 32 形态</span>
+          </header>
+
+          <div class="title-wrap">
+            <h1 id="game-title">
+              <span class="l1">大分</span>
+              <span class="l2"><mark>武</mark><span>斗会</span></span>
+            </h1>
+            <p class="tagline">十位擂主，三十二个形态。</p>
+          </div>
+
+          <p class="lede">从鸽子一路打到水姐。每关先清掉指定数量的小怪，擂主才会登场；打空他的全部形态，就能拿下这一关。手别停，脚也别停，打就完了。</p>
+
+          <ul class="brief">
+            <li>
+              <b>清</b>
+              <p><strong>先清小怪</strong><span>击杀数达标，擂主才肯现身。</span></p>
+            </li>
+            <li>
+              <b>破</b>
+              <p><strong>连破形态</strong><span>前九位各三形态，最终擂主五形态。</span></p>
+            </li>
+            <li>
+              <b>闪</b>
+              <p><strong>Shift 冲刺闪避</strong><span>短暂无敌；把冲刺的擂主引去撞障碍，他会晕。</span></p>
+            </li>
+          </ul>
+
+          <div class="poster-actions">
+            <button id="btn-start" class="btn-primary" type="button">
+              <span id="btn-start-label">开始挑战</span>
+              <kbd>ENTER</kbd>
+            </button>
+            <button id="btn-sound-menu" class="js-sound icon-btn light" type="button" aria-label="关闭声音" title="声音">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6l4.4 3.6V5.9L7.6 9.5H4Z" fill="currentColor"/><path class="snd-wave" d="M15.5 8.6a4.8 4.8 0 0 1 0 6.8M18.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="snd-slash" d="M15 9l6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <p class="best-line" id="menu-progress">进度：尚未开打</p>
+          </div>
+
+          <div class="controls-row" aria-label="操作方式">
+            <div class="key-item"><kbd>W A S D</kbd><span>移动</span></div>
+            <div class="key-item"><kbd>鼠标</kbd><span>瞄准</span></div>
+            <div class="key-item"><kbd>左键</kbd><span>射击</span></div>
+            <div class="key-item"><kbd>R</kbd><span>换弹</span></div>
+            <div class="key-item"><kbd>SHIFT</kbd><span>冲刺</span></div>
+          </div>
+
+          <p class="mobile-note">触屏：左摇杆移动，右摇杆瞄准并自动开火，打空自动换弹，点「闪」冲刺。</p>
+
+          <footer class="poster-foot">
+            <span>建议佩戴耳机</span>
+            <span>每关独立结算，最佳纪录保存在本机。</span>
+          </footer>
+        </article>
+
+        <section class="roster" aria-label="擂主名册">
+          <header class="roster-head">
+            <div>
+              <p class="kicker">擂主名册</p>
+              <h2>十关，十位擂主</h2>
+            </div>
+            <div class="roster-summary">
+              <span id="roster-progress">已通过 0 / 10</span>
+              <span id="roster-grade">最佳总评 —</span>
+            </div>
+          </header>
+          <div class="roster-grid" id="roster-grid"></div>
+          <p class="roster-tip">点已解锁的擂主可直接开打；灰色关卡需先通过上一关。</p>
+        </section>
+      </div>
+
+      <div class="tape-banner" aria-hidden="true">
+        <div class="tape-track">
+          <span>大分武斗会 &nbsp;·&nbsp; 十关连战 &nbsp;·&nbsp; 三十二个形态 &nbsp;·&nbsp; 清小怪，破擂主 &nbsp;·&nbsp; 打就完了 &nbsp;·&nbsp; </span>
+          <span>大分武斗会 &nbsp;·&nbsp; 十关连战 &nbsp;·&nbsp; 三十二个形态 &nbsp;·&nbsp; 清小怪，破擂主 &nbsp;·&nbsp; 打就完了 &nbsp;·&nbsp; </span>
+        </div>
+      </div>
+
+      <div id="menu-toast" class="menu-toast" role="status"></div>
+    </section>
+
+    <!-- ================= PAUSE ================= -->
+    <section id="pause-screen" class="screen pause-screen hidden" aria-labelledby="pause-title">
+      <div class="pause-card">
+        <p class="kicker">场间休息</p>
+        <h2 id="pause-title">擂主也在喘气</h2>
+        <p class="pause-sub" id="pause-sub">第 1 关 · 鸽子</p>
+        <div class="pause-stats">
+          <span>当前进度 <b id="pause-progress">清场 0/6</b></span>
+          <span>已用时 <b id="pause-time">00:00</b></span>
+        </div>
+        <button id="btn-resume" class="btn-primary" type="button"><span>继续挑战</span><kbd>ESC</kbd></button>
+        <div class="pause-extra">
+          <button id="btn-restart" class="btn-ghost" type="button">重打本关</button>
+          <button id="btn-quit" class="btn-ghost" type="button">关卡选择</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESULT ================= -->
+    <section id="result-screen" class="screen result-screen hidden" aria-labelledby="result-title">
+      <article class="result-card" id="result-card">
+        <div class="result-copy">
+          <p class="kicker" id="result-kicker">第 1 关 · 通关</p>
+          <h2 id="result-title">擂主击破</h2>
+          <p class="result-sub" id="result-sub">鸽子已经被请下擂台。</p>
+
+          <div class="rank-row">
+            <div class="rank-badge"><span id="result-rank-label">本关评级</span><b id="result-rank">A</b></div>
+            <div class="rank-copy">
+              <strong id="result-rank-note">稳中带狠</strong>
+              <span id="result-record-note"></span>
+            </div>
+          </div>
+
+          <dl class="result-stats">
+            <div><dt>用时</dt><dd id="result-time">00:00</dd></div>
+            <div><dt>命中率</dt><dd id="result-acc">0%</dd></div>
+            <div><dt>剩余体力</dt><dd id="result-hp">0</dd></div>
+            <div><dt>本关得分</dt><dd id="result-score">0</dd></div>
+          </dl>
+
+          <div class="result-actions">
+            <button id="btn-next" class="btn-primary" type="button"><span id="btn-next-label">下一关</span><kbd>ENTER</kbd></button>
+            <button id="btn-retry" class="btn-ghost" type="button">再来一次</button>
+            <button id="btn-roster" class="btn-ghost" type="button">关卡选择</button>
+          </div>
+        </div>
+        <div class="result-art" aria-hidden="true">
+          <img id="result-img" src="assets/bosses/1/form1.webp" alt="" draggable="false">
+          <div class="stamp-square" id="result-stamp">击破</div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

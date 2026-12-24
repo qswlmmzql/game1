@@ -1,0 +1,325 @@
+{
+  "bosses": [
+    {
+      "level": 1,
+      "name": "鸽子",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/1/form1.webp",
+          "w": 696,
+          "h": 700,
+          "source": "鸽子1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/1/form2.webp",
+          "w": 577,
+          "h": 700,
+          "source": "鸽子2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/1/form3.webp",
+          "w": 538,
+          "h": 700,
+          "source": "鸽子3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "看海",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/2/form1.webp",
+          "w": 681,
+          "h": 700,
+          "source": "看海1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/2/form2.webp",
+          "w": 760,
+          "h": 661,
+          "source": "看海2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/2/form3.webp",
+          "w": 760,
+          "h": 612,
+          "source": "看海3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "奇拉比",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/3/form1.webp",
+          "w": 522,
+          "h": 700,
+          "source": "奇拉比1.png"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/3/form2.webp",
+          "w": 639,
+          "h": 700,
+          "source": "奇拉比2.png"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/3/form3.webp",
+          "w": 506,
+          "h": 700,
+          "source": "奇拉比3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "小猫",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/4/form1.webp",
+          "w": 302,
+          "h": 700,
+          "source": "小猫1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/4/form2.webp",
+          "w": 474,
+          "h": 700,
+          "source": "小猫2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/4/form3.webp",
+          "w": 629,
+          "h": 700,
+          "source": "小猫3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "银色",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/5/form1.webp",
+          "w": 562,
+          "h": 700,
+          "source": "银色1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/5/form2.webp",
+          "w": 546,
+          "h": 700,
+          "source": "银色2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/5/form3.webp",
+          "w": 652,
+          "h": 700,
+          "source": "银色3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "世一柱",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/6/form1.webp",
+          "w": 465,
+          "h": 700,
+          "source": "世一柱1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/6/form2.webp",
+          "w": 427,
+          "h": 700,
+          "source": "世一柱2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/6/form3.webp",
+          "w": 391,
+          "h": 700,
+          "source": "世一柱3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "name": "悟悟",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/7/form1.webp",
+          "w": 633,
+          "h": 700,
+          "source": "悟悟1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/7/form2.webp",
+          "w": 709,
+          "h": 700,
+          "source": "悟悟2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/7/form3.webp",
+          "w": 760,
+          "h": 667,
+          "source": "悟悟3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "name": "将星",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/8/form1.webp",
+          "w": 555,
+          "h": 700,
+          "source": "将星1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/8/form2.webp",
+          "w": 465,
+          "h": 700,
+          "source": "将星2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/8/form3.webp",
+          "w": 596,
+          "h": 700,
+          "source": "将星3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "name": "晚安",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/9/form1.webp",
+          "w": 714,
+          "h": 700,
+          "source": "晚安1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/9/form2.webp",
+          "w": 566,
+          "h": 700,
+          "source": "晚安2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/9/form3.webp",
+          "w": 696,
+          "h": 700,
+          "source": "晚安3.jpg"
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "name": "水姐",
+      "forms": [
+        {
+          "form": 1,
+          "file": "assets/bosses/10/form1.webp",
+          "w": 692,
+          "h": 700,
+          "source": "水姐1.jpg"
+        },
+        {
+          "form": 2,
+          "file": "assets/bosses/10/form2.webp",
+          "w": 600,
+          "h": 700,
+          "source": "水姐2.jpg"
+        },
+        {
+          "form": 3,
+          "file": "assets/bosses/10/form3.webp",
+          "w": 535,
+          "h": 700,
+          "source": "水姐3.jpg"
+        },
+        {
+          "form": 4,
+          "file": "assets/bosses/10/form4.webp",
+          "w": 608,
+          "h": 700,
+          "source": "水姐4.jpg"
+        },
+        {
+          "form": 5,
+          "file": "assets/bosses/10/form5.webp",
+          "w": 560,
+          "h": 700,
+          "source": "4c30ea65ce9029d4aec7abab5de10f7d.jpg"
+        }
+      ]
+    }
+  ],
+  "mobs": [
+    {
+      "key": "snake",
+      "file": "assets/mobs/snake.webp",
+      "w": 320,
+      "h": 246,
+      "source": "万蛇.jpg"
+    },
+    {
+      "key": "crow",
+      "file": "assets/mobs/crow.webp",
+      "w": 320,
+      "h": 202,
+      "source": "乌鸦.jpg"
+    },
+    {
+      "key": "panda",
+      "file": "assets/mobs/panda.webp",
+      "w": 300,
+      "h": 300,
+      "source": "熊猫.jpg"
+    },
+    {
+      "key": "crab",
+      "file": "assets/mobs/crab.webp",
+      "w": 320,
+      "h": 238,
+      "source": "螃蟹.jpg"
+    },
+    {
+      "key": "shark",
+      "file": "assets/mobs/shark.webp",
+      "w": 320,
+      "h": 271,
+      "source": "鲨鱼.jpg"
+    }
+  ]
+}
